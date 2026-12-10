@@ -13,7 +13,9 @@ COPY package.json package-lock.json ./
 COPY apps/web/package.json apps/web/
 COPY apps/api/package.json apps/api/
 COPY packages/shared/package.json packages/shared/
-RUN npm ci
+# --include=dev : Vite et le plugin Vue sont des devDependencies, nécessaires au build. Sans ce flag,
+# un NODE_ENV=production transmis par la plateforme (Coolify...) les ferait ignorer par npm.
+RUN npm ci --include=dev
 
 COPY packages/shared packages/shared
 COPY apps/web apps/web
