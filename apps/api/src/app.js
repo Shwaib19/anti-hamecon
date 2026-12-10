@@ -7,6 +7,9 @@ import { errorHandler } from "./middleware/errorHandler.js";
 
 const app = express();
 
+// Derrière un reverse proxy (Coolify/Traefik, Caddy, Nginx, Vercel), req.secure doit refléter le HTTPS du client
+app.set("trust proxy", 1);
+
 app.use(cors({ origin: config.corsOrigin, credentials: true }));
 app.use(express.json());
 app.use(cookieParser(config.admin.sessionSecret));

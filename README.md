@@ -35,7 +35,7 @@ docker compose up -d --build  # application sur http://localhost:3000
 
 - **Base de données** : par défaut un fichier SQLite dans le volume `quiz-data` (`/data/quiz.db`), conservé entre les redémarrages. Pour utiliser Turso, renseigner `TURSO_DATABASE_URL` (`libsql://...`) et `TURSO_AUTH_TOKEN` dans `.env`.
 - **Migration** : appliquée automatiquement à chaque démarrage (idempotente).
-- **HTTPS** : en production, le cookie admin est marqué `Secure`. Placer l'application derrière un reverse proxy HTTPS (Caddy, Nginx, Traefik) ; sans HTTPS, la connexion admin ne fonctionnera pas.
+- **HTTPS** : le cookie admin est marqué `Secure` automatiquement quand la connexion est en HTTPS (le reverse proxy doit transmettre `X-Forwarded-Proto`, ce que font Coolify/Traefik, Caddy et Nginx configuré en conséquence). En HTTP simple la connexion admin fonctionne aussi, mais le mot de passe circule en clair : à réserver aux tests, et à remplacer par un domaine en HTTPS pour un usage réel.
 - **Sauvegarde** (base locale) : `docker run --rm -v <projet>_quiz-data:/data -v "$PWD":/backup busybox cp /data/quiz.db /backup/`.
 - **Sans Docker** : `npm run build -w apps/web`, puis `WEB_DIST_DIR=apps/web/dist node apps/api/src/server.js`.
 

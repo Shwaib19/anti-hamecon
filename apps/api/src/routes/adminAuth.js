@@ -8,7 +8,7 @@ adminAuthRouter.post("/admin/login", (req, res) => {
   if (!checkAdminPassword(password)) {
     return res.status(401).json({ error: "Mot de passe incorrect." });
   }
-  setAdminSessionCookie(res);
+  setAdminSessionCookie(req, res);
   res.json({ authenticated: true });
 });
 
