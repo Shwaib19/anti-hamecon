@@ -4,7 +4,8 @@ services:
     build: .
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      # Port côté machine, modifiable via APP_PORT dans .env (ex : 8085 si le 3000 est pris par l'API de dev)
+      - "${APP_PORT:-3000}:3000"
     env_file: .env
     environment:
       # Forcé ici : un .env copié depuis .env.example contient NODE_ENV=development

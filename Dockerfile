@@ -47,6 +47,9 @@ COPY --from=web-build /app/apps/web/dist apps/web/dist
 RUN mkdir -p /data && chown node:node /data
 VOLUME ["/data"]
 USER node
+# Répertoire de travail = volume : une URL de base relative (ex. file:local-dev.db copiée du .env de dev)
+# atterrit dans /data, inscriptible et persistant, au lieu de /app
+WORKDIR /data
 
 EXPOSE 3000
 
@@ -54,4 +57,4 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
   CMD node -e "fetch('http://127.0.0.1:'+process.env.PORT+'/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 
 # La migration est idempotente (CREATE TABLE IF NOT EXISTS) : on l'applique à chaque démarrage
-CMD ["sh", "-c", "node apps/api/src/db/migrate.js && node apps/api/src/server.js"]
+CMD ["sh", "-c", "node /app/apps/api/src/db/migrate.js && node /app/apps/api/src/server.js"]
