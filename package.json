@@ -1,0 +1,13 @@
+{
+  "name": "securite-lions-quiz",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev -w apps/web",
+    "dev:api": "npm run dev -w apps/api",
+    "migrate": "npm run migrate -w apps/api"
+  }
+}

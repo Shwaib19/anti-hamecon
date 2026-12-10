@@ -1,0 +1,57 @@
+:root {
+  --navy-950: #0a1830;
+  --navy-900: #0f2442;
+  --navy-800: #16355f;
+
+  --color-bg: #eef2f8;
+  --color-surface: #ffffff;
+  --color-border: #d9e1ec;
+  --color-border-strong: #c3cfdf;
+  --color-text: #16202f;
+  --color-text-muted: #566780;
+  --color-text-on-dark: #ffffff;
+  --color-text-on-dark-muted: #c9d6ea;
+
+  --color-primary: #1d5fae;
+  --color-primary-dark: #154a89;
+  --color-primary-soft: #e8f0fb;
+
+  --color-accent: #f2a91b;
+  --color-accent-dark: #d9920a;
+  --color-accent-contrast: #1a2433;
+  --color-accent-soft: #fff6e0;
+  --color-accent-border: #f0d28a;
+
+  --color-danger: #c6362f;
+  --color-danger-dark: #9f2620;
+  --color-danger-bg: #fdeceb;
+  --color-danger-border: #f0b3af;
+
+  --color-success: #1d8a4a;
+  --color-success-dark: #14663a;
+  --color-success-bg: #e3f5ea;
+  --color-success-border: #9fd6b4;
+
+  --channel-email: #1d5fae;
+  --channel-sms: #475569;
+  --channel-whatsapp: #128c7e;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --shadow-card: 0 4px 16px rgba(15, 36, 66, 0.08), 0 1px 3px rgba(15, 36, 66, 0.1);
+  --max-width: 640px;
+  --max-width-wide: 1040px;
+  --header-height: 56px;
+}

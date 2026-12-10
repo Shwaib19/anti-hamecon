@@ -1,0 +1,11 @@
+{
+  "name": "@luc/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    "./scenarios.js": "./scenarios.js",
+    "./reflexes.js": "./reflexes.js"
+  }
+}
