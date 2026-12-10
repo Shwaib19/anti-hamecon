@@ -1,6 +1,12 @@
 // En dev : API sur le port 3000. En production : même origine par défaut (Docker, ou reverse proxy),
 // sauf si VITE_API_URL est défini au build (ex : front et API sur deux domaines différents).
-const BASE_URL = import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? "http://localhost:3000" : "");
+// Garde-fou : une adresse localhost intégrée au build (fichier .env de dev oublié) est ignorée dès que
+// la page n'est pas elle-même servie depuis localhost, sinon le site déployé appellerait l'ordinateur du visiteur.
+const configured = import.meta.env.VITE_API_URL;
+const isLocalhostUrl = (url) => /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(url ?? "");
+const pageIsLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+const useConfigured = configured != null && !(isLocalhostUrl(configured) && !pageIsLocal);
+const BASE_URL = useConfigured ? configured : import.meta.env.DEV ? "http://localhost:3000" : "";
 
 async function request(path, options = {}) {
   const res = await fetch(`${BASE_URL}/api${path}`, {

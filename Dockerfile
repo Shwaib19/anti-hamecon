@@ -17,8 +17,9 @@ RUN npm ci
 
 COPY packages/shared packages/shared
 COPY apps/web apps/web
-# VITE_API_URL volontairement non défini : en production le front appelle /api sur sa propre origine
-RUN npm run build -w apps/web
+# VITE_API_URL volontairement non défini : en production le front appelle /api sur sa propre origine.
+# On supprime aussi tout .env de dev qui aurait été copié, car Vite l'intégrerait au code du front.
+RUN rm -f apps/web/.env apps/web/.env.* && npm run build -w apps/web
 
 # ---------- 2. Dépendances de production de l'API ----------
 FROM node:22-bookworm-slim AS api-deps
