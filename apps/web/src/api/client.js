@@ -1,4 +1,6 @@
-const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+// En dev : API sur le port 3000. En production : même origine par défaut (Docker, ou reverse proxy),
+// sauf si VITE_API_URL est défini au build (ex : front et API sur deux domaines différents).
+const BASE_URL = import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? "http://localhost:3000" : "");
 
 async function request(path, options = {}) {
   const res = await fetch(`${BASE_URL}/api${path}`, {

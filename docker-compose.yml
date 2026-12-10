@@ -1,0 +1,19 @@
+# Démarrage : copier .env.example en .env, renseigner les secrets, puis `docker compose up -d --build`
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file: .env
+    environment:
+      # Forcé ici : un .env copié depuis .env.example contient NODE_ENV=development
+      NODE_ENV: production
+      # Par défaut : base locale persistée dans le volume. Pour Turso, renseigner TURSO_DATABASE_URL
+      # (libsql://...) et TURSO_AUTH_TOKEN dans .env.
+      TURSO_DATABASE_URL: ${TURSO_DATABASE_URL:-file:/data/quiz.db}
+    volumes:
+      - quiz-data:/data
+
+volumes:
+  quiz-data:

@@ -1,8 +1,11 @@
 import "dotenv/config";
 
+// Le jeton Turso n'est utile que pour une base distante (libsql://...), pas pour un fichier local
+const isLocalDb = (process.env.TURSO_DATABASE_URL || "").startsWith("file:");
+
 function required(name) {
   const value = process.env[name];
-  if (!value && process.env.NODE_ENV !== "test") {
+  if (!value && process.env.NODE_ENV !== "test" && !(name === "TURSO_AUTH_TOKEN" && isLocalDb)) {
     console.warn(`[config] variable d'environnement manquante : ${name}`);
   }
   return value;
