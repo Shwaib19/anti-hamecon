@@ -6,7 +6,10 @@ const configured = import.meta.env.VITE_API_URL;
 const isLocalhostUrl = (url) => /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(url ?? "");
 const pageIsLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
 const useConfigured = configured != null && !(isLocalhostUrl(configured) && !pageIsLocal);
-const BASE_URL = useConfigured ? configured : import.meta.env.DEV ? "http://localhost:3000" : "";
+// Le repli sur localhost:3000 n'existe que pour le développement, et seulement si la page est elle-même
+// sur localhost : un build mal configuré (NODE_ENV=development injecté par la plateforme) ne peut ainsi
+// jamais faire appeler l'ordinateur du visiteur.
+const BASE_URL = useConfigured ? configured : import.meta.env.DEV && pageIsLocal ? "http://localhost:3000" : "";
 
 async function request(path, options = {}) {
   const res = await fetch(`${BASE_URL}/api${path}`, {

@@ -20,7 +20,8 @@ COPY apps/web apps/web
 # VITE_API_URL volontairement non défini : en production le front appelle /api sur sa propre origine.
 # On écarte aussi tout .env de dev copié par erreur, et la variable VITE_API_URL si la plateforme de
 # déploiement (Coolify...) la transmet au build : Vite l'intégrerait au code du front.
-RUN rm -f apps/web/.env apps/web/.env.* && env -u VITE_API_URL npm run build -w apps/web
+# NODE_ENV est forcé : un NODE_ENV=development transmis par la plateforme activerait le mode dev de Vite.
+RUN rm -f apps/web/.env apps/web/.env.* && env -u VITE_API_URL NODE_ENV=production npm run build -w apps/web
 
 # ---------- 2. Dépendances de production de l'API ----------
 FROM node:22-bookworm-slim AS api-deps
