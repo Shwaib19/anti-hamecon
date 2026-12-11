@@ -57,6 +57,9 @@ export const api = {
   adminParticipants() {
     return request("/admin/participants");
   },
+  adminClearData() {
+    return request("/admin/data", { method: "DELETE" });
+  },
   adminParticipantDetail(id) {
     return request(`/admin/participants/${id}`);
   }

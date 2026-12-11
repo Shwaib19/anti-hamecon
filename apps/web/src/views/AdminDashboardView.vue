@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, onMounted, ref } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import { api } from "../api/client.js";
 import AlertBox from "../components/AlertBox.vue";
@@ -15,7 +15,14 @@ const detailEl = ref(null);
 const loading = ref(true);
 const error = ref("");
 
-onMounted(load);
+const REFRESH_MS = 10_000;
+let timer = null;
+
+onMounted(() => {
+  load();
+  timer = setInterval(() => load({ silent: true }), REFRESH_MS);
+});
+onBeforeUnmount(() => clearInterval(timer));
 
 function handleError(err) {
   if (err.status === 401) {
@@ -25,15 +32,30 @@ function handleError(err) {
   error.value = err.message;
 }
 
-async function load() {
-  loading.value = true;
-  error.value = "";
+// silent : actualisation automatique, sans écran de chargement ni message d'erreur parasite.
+async function load({ silent = false } = {}) {
+  if (!silent) {
+    loading.value = true;
+    error.value = "";
+  }
   try {
     [participants.value, stats.value] = await Promise.all([api.adminParticipants(), api.adminStats()]);
+    if (silent) error.value = "";
+  } catch (err) {
+    if (!silent || err.status === 401) handleError(err);
+  } finally {
+    if (!silent) loading.value = false;
+  }
+}
+
+async function clearData() {
+  if (!window.confirm("Supprimer définitivement TOUS les participants et leurs réponses ? Cette action est irréversible.")) return;
+  try {
+    await api.adminClearData();
+    closeDetail();
+    await load({ silent: true });
   } catch (err) {
     handleError(err);
-  } finally {
-    loading.value = false;
   }
 }
 
@@ -82,7 +104,10 @@ function rateTone(rate) {
   <div class="page page--wide">
     <div class="header-row">
       <h1>Tableau de bord</h1>
-      <button type="button" class="btn btn-secondary btn-auto" @click="logout">Déconnexion</button>
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary btn-auto" @click="clearData">Vider la base</button>
+        <button type="button" class="btn btn-secondary btn-auto" @click="logout">Déconnexion</button>
+      </div>
     </div>
 
     <AlertBox v-if="error">{{ error }}</AlertBox>
@@ -136,6 +161,7 @@ function rateTone(rate) {
 <style scoped>
 .header-row { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
 .header-row h1 { margin: 0; }
+.header-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
 
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); margin-bottom: var(--space-4); }
 .stat {

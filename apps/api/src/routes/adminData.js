@@ -100,6 +100,15 @@ adminDataRouter.get("/admin/participants/:id", async (req, res, next) => {
   }
 });
 
+adminDataRouter.delete("/admin/data", async (req, res, next) => {
+  try {
+    await db.batch(["DELETE FROM answers", "DELETE FROM participants"], "write");
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
 function toParticipantSummary(row) {
   return {
     id: row.id,
