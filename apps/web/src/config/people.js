@@ -17,6 +17,7 @@ export const trainer = {
 export const creator = {
   name: "KABORE Moussa B. Shwaib",
   title: "Développeur Full-Stack chez Gurren Software",
+  company: { name: "Gurren Software", url: "https://gurrensoftware.com/" },
   role: "Conception de la plateforme",
   photo: moussaPhoto,
   bio: "A conçu et développé cette plateforme de test anti-hameçonnage.",

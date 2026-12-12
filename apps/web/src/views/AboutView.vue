@@ -38,7 +38,13 @@ const cards = computed(() => people.map((p) => ({ ...p, links: contactLinks(p.pe
         <PersonAvatar :person="person" class="person-photo" />
         <p class="person-role">{{ person.role }}</p>
         <h2>{{ person.name }}</h2>
-        <p class="text-muted person-title">{{ person.title }}</p>
+        <p class="text-muted person-title">
+          <template v-if="person.company">
+            {{ person.title.replace(person.company.name, "").trim() }}
+            <a :href="person.company.url" target="_blank" rel="noopener">{{ person.company.name }}</a>
+          </template>
+          <template v-else>{{ person.title }}</template>
+        </p>
         <p>{{ person.bio }}</p>
 
         <ul v-if="links.length" class="contact">

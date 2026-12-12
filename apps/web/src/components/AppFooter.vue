@@ -10,7 +10,9 @@ import PeopleCredit from "./PeopleCredit.vue";
         <span>Exercice de sensibilisation · Lions &amp; LEO · JIL, Burkina Faso. Exemples fictifs.</span>
         <router-link to="/about" class="footer-link">À propos</router-link>
       </div>
-      <p class="footer-host">Hébergé chez Gurrensoftware</p>
+      <p class="footer-host">Hébergé chez
+        <a href="https://gurrensoftware.com/" target="_blank" rel="noopener" class="footer-link footer-host-link">Gurrensoftware</a>
+      </p>
     </div>
   </footer>
 </template>
@@ -49,4 +51,5 @@ import PeopleCredit from "./PeopleCredit.vue";
 }
 .footer-link { color: var(--color-text-on-dark-muted); }
 .footer-link:hover { color: #fff; }
+.footer-host-link { text-decoration: underline; }
 </style>
